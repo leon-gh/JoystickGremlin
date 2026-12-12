@@ -61,16 +61,15 @@ def test_convert_file(
     src_root = ElementTree.parse(str(src)).getroot()
     ok, tags = profile_converter.verify(src_root, dst, report)
     assert ok
-    assert tags["map-to-vjoy"] == 646
+    assert tags["map-to-vjoy"] == 39
 
+    # The reference is the conversion without blocking.
     reference = xml_dir / "R13-profile-R16.xml"
     assert _modes(dst) == _modes(reference)
-    # The reference was edited after conversion, so it holds a few more inputs.
-    plain = _inputs(dst)
     if block_uninherited:
-        assert len(plain) > len(_inputs(reference))
+        assert len(_inputs(dst)) > len(_inputs(reference))
     else:
-        assert plain <= _inputs(reference)
+        assert _inputs(dst) == _inputs(reference)
 
 
 def test_convert_file_rejects_current_version(
